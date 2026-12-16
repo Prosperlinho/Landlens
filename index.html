@@ -44,16 +44,16 @@ h2{font-family:Georgia,'Times New Roman',serif;font-size:32px;margin-bottom:8px}
 .card p{color:var(--mut);font-size:14.5px;line-height:1.6}
 .stat b{font-size:30px;color:var(--green);display:block}
 .stat span{color:var(--mut);font-size:13px}
-.docgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px}
-.doc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;text-align:left;color:var(--txt);font-family:inherit}
-.doc:hover,.doc.sel{border-color:var(--green)}
-.doc .ic{font-size:30px}
-.doc h4{font-size:16.5px;margin:9px 0 4px}
-.doc p{color:var(--mut);font-size:13.5px;line-height:1.55}
+.docgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.doc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 10px;cursor:pointer;text-align:center;color:var(--txt);font-family:inherit}
+.doc:hover,.doc.sel{border-color:var(--green);background:#e7f6ec}
+.doc .ic{font-size:24px}
+.doc h4{font-size:13.5px;margin:6px 0 2px;line-height:1.3}
+.doc p{color:var(--mut);font-size:11.5px;line-height:1.4}
 label{font-size:13.5px;font-weight:700;color:var(--mut);display:block;margin:18px 0 7px}
 input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--txt);padding:13px 15px;font-size:15.5px;font-family:inherit}
 textarea:focus,input:focus{outline:2px solid var(--green);border-color:transparent}
-.drop{border:2px dashed var(--line);border-radius:18px;padding:30px;text-align:center;color:var(--mut);cursor:pointer}
+.drop{border:2px dashed var(--green);border-radius:18px;padding:22px;background:#e7f6ec;text-align:center;color:var(--mut);cursor:pointer}
 .drop:hover{border-color:var(--green);color:var(--txt)}
 .row{display:flex;gap:11px;flex-wrap:wrap;margin-top:20px}
 .verdict{border-radius:20px;padding:26px;margin-bottom:16px}
@@ -122,19 +122,19 @@ ul.tick{list-style:none;display:grid;gap:10px;color:var(--mut);font-size:15px;li
 <!-- CHECK -->
 <section class="view" id="view-check">
 <h2>Check a document</h2>
-<p class="lead">Pick the document type, upload a photo or paste the text. Everything runs in your browser.</p>
+<p class="lead" style="margin-bottom:16px">Pick the type, add the document, get your verdict. Private — runs on your phone.</p>
 <div class="docgrid" id="docgrid">
 <button class="doc sel" data-type="deed"><span class="ic">📜</span><h4>Deed of Assignment</h4><p>Transfer from seller to buyer</p></button>
 <button class="doc" data-type="cofo"><span class="ic">🏛️</span><h4>C of O</h4><p>Certificate of Occupancy</p></button>
 <button class="doc" data-type="survey"><span class="ic">📐</span><h4>Survey Plan</h4><p>Boundaries, beacons, coordinates</p></button>
 <button class="doc" data-type="consent"><span class="ic">✍🏾</span><h4>Governor's Consent</h4><p>State approval of transfer</p></button>
 </div>
-<div class="card" style="margin-top:18px">
+<div class="card" style="margin-top:14px;padding:20px">
 <label style="margin-top:0">Upload photo / scan (OCR in browser)</label>
 <div class="drop" id="drop">📄 Tap to upload document image<br><small id="ocrStatus">JPG or PNG</small></div>
 <input type="file" id="file" accept="image/*" hidden>
 <label>…or paste the document text</label>
-<textarea id="doctext" rows="8" placeholder="Paste the text on the document here…"></textarea>
+<textarea id="doctext" rows="5" placeholder="Paste the text on the document here…"></textarea>
 <label>Who is selling to you? (name on seller's ID)</label>
 <input id="seller" placeholder="e.g. Chief Emeka Obi">
 <div class="row">
