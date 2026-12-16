@@ -8,38 +8,38 @@
 <meta property="og:title" content="LandLens — Before you pay for land, check the paper.">
 <meta property="og:description" content="Plain-language land document checks: what it proves, what it doesn't, and the red flags.">
 <style>
-:root{--bg:#070b07;--panel:#0e150e;--card:#131d13;--card2:#182618;--line:#263826;--txt:#f2f7f0;--mut:#a9bda6;--green:#4ade80;--lime:#c8f169;--amber:#ffc46b;--red:#ff6b6b}
+:root{--bg:#f6f1e7;--panel:#fffdf7;--card:#fffdf7;--card2:#fdf8ec;--line:#e3d9c3;--txt:#1c2a1c;--mut:#6b7563;--green:#1e7a46;--lime:#1e7a46;--amber:#b97d10;--red:#c0392b}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
 .app{display:grid;grid-template-columns:248px 1fr;height:100dvh}
 /* sidebar */
-.side{background:linear-gradient(180deg,#0c140c,#090f09);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:8px}
-.logo{font-weight:900;font-size:24px;padding:0 8px 4px}
-.logo span{color:var(--green)}
-.tagline{color:var(--mut);font-size:13px;padding:0 8px 22px;line-height:1.5}
-.navbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;color:var(--mut);font-family:inherit;font-size:15.5px;font-weight:600;padding:13px 14px;border-radius:14px;cursor:pointer}
-.navbtn:hover{color:var(--txt);background:var(--card)}
-.navbtn.active{background:var(--card2);color:var(--lime);border:1px solid var(--line)}
+.side{background:linear-gradient(180deg,#14301f,#0f2819);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:8px}
+.logo{font-weight:900;font-size:24px;padding:0 8px 4px;font-family:Georgia,'Times New Roman',serif;color:#f6f1e7}
+.logo span{color:#7be8a8}
+.tagline{color:#b9cdb4;font-size:13px;padding:0 8px 22px;line-height:1.5}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;color:#c4d6bf;font-family:inherit;font-size:15.5px;font-weight:600;padding:13px 14px;border-radius:14px;cursor:pointer}
+.navbtn:hover{color:#fff;background:rgba(255,255,255,.08)}
+.navbtn.active{background:#f6f1e7;color:#14301f;border:1px solid transparent}
 .side .spacer{flex:1}
-.sidefoot{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:15px;font-size:13px;color:var(--mut);line-height:1.55}
-.sidefoot b{color:var(--txt)}
+.sidefoot{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#c4d6bf;border-radius:16px;padding:15px;font-size:13px;color:var(--mut);line-height:1.55}
+.sidefoot b{color:#fff}
 /* main */
-.main{overflow-y:auto;background:radial-gradient(800px 420px at 90% -10%,#1c331c 0,var(--bg) 55%)}
+.main{overflow-y:auto;background:radial-gradient(800px 420px at 90% -10%,#efe3c8 0,var(--bg) 55%)}
 .view{display:none;max-width:980px;margin:0 auto;padding:38px 28px 60px;animation:fade .3s ease}
 .view.show{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .badge{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--lime);border-radius:999px;padding:6px 15px;font-size:13px;font-weight:700;margin-bottom:18px}
-h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.02em}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.02em}
 h1 .g{color:var(--green)}
-h2{font-size:30px;margin-bottom:8px}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:32px;margin-bottom:8px}
 .sub{color:var(--mut);font-size:17px;max-width:640px;margin:16px 0 26px;line-height:1.65}
 .lead{color:var(--mut);margin-bottom:24px;max-width:640px;line-height:1.65}
 .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:800;font-size:15px;border:none;cursor:pointer;font-family:inherit;text-decoration:none}
-.btn.green{background:var(--green);color:#0a2412}
+.btn.green{background:#1e7a46;color:#fff;box-shadow:0 8px 22px rgba(30,122,70,.28)}
 .btn.ghost{border:1px solid var(--line);background:var(--card);color:var(--txt)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:24px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 28px rgba(80,64,30,.07)}
 .card h3{font-size:19px;margin-bottom:7px}
 .card p{color:var(--mut);font-size:14.5px;line-height:1.6}
 .stat b{font-size:30px;color:var(--green);display:block}
@@ -57,9 +57,9 @@ textarea:focus,input:focus{outline:2px solid var(--green);border-color:transpare
 .drop:hover{border-color:var(--green);color:var(--txt)}
 .row{display:flex;gap:11px;flex-wrap:wrap;margin-top:20px}
 .verdict{border-radius:20px;padding:26px;margin-bottom:16px}
-.verdict.red{background:#2a1212;border:1.5px solid var(--red)}
-.verdict.amber{background:#2a2110;border:1.5px solid var(--amber)}
-.verdict.green{background:#10261a;border:1.5px solid var(--green)}
+.verdict.red{background:#fdecea;border:1.5px solid var(--red)}
+.verdict.amber{background:#fdf3e0;border:1.5px solid var(--amber)}
+.verdict.green{background:#e7f6ec;border:1.5px solid var(--green)}
 .verdict h3{font-size:27px;margin-bottom:5px}
 .scorebar{height:12px;background:var(--bg);border-radius:999px;overflow:hidden;margin:14px 0 7px}
 .scorebar i{display:block;height:100%;border-radius:999px;transition:width .6s}
@@ -73,10 +73,10 @@ ul.tick{list-style:none;display:grid;gap:10px;color:var(--mut);font-size:15px;li
  .app{grid-template-columns:1fr}
  .side{display:none}
  .view{padding:26px 18px 110px}
- .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(14,21,14,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:8px;z-index:20}
- .tab{background:none;border:none;color:var(--mut);font-family:inherit;font-size:11.5px;font-weight:700;padding:8px 2px;border-radius:15px;cursor:pointer}
+ .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(20,48,31,.96);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:8px;z-index:20}
+ .tab{background:none;border:none;color:#c4d6bf;font-family:inherit;font-size:11.5px;font-weight:700;padding:8px 2px;border-radius:15px;cursor:pointer}
  .tab .ic{display:block;font-size:20px;margin-bottom:2px}
- .tab.active{background:var(--card2);color:var(--lime)}
+ .tab.active{background:#f6f1e7;color:#14301f}
  .mtop{display:flex!important}
 }
 .mtop{display:none;justify-content:space-between;align-items:center;padding:16px 18px 0;max-width:980px;margin:0 auto}
@@ -96,7 +96,7 @@ ul.tick{list-style:none;display:grid;gap:10px;color:var(--mut);font-size:15px;li
 </aside>
 
 <main class="main" id="main">
-<div class="mtop"><div class="logo">Land<span>Lens</span> 🔍</div><span class="badge" style="margin:0">Zura Hack</span></div>
+<div class="mtop"><div class="logo" style="color:#14301f">Land<span>Lens</span> 🔍</div><span class="badge" style="margin:0">Zura Hack</span></div>
 
 <!-- HOME -->
 <section class="view show" id="view-home">
