@@ -2,158 +2,204 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LandLens — Understand land documents before you pay</title>
 <meta name="description" content="Upload a survey plan, C of O, Deed of Assignment or Governor's Consent. LandLens explains it in plain language, flags red flags, and tells you what to verify before paying.">
 <meta property="og:title" content="LandLens — Before you pay for land, check the paper.">
 <meta property="og:description" content="Plain-language land document checks: what it proves, what it doesn't, and the red flags.">
 <style>
-:root{--bg:#0a0f0a;--card:#121a12;--card2:#182418;--line:#2a3d2a;--txt:#f2f7f0;--mut:#a9bda6;--green:#4ade80;--lime:#c8f169;--amber:#ffc46b;--red:#ff6b6b;--paper:#f7f2e3}
+:root{--bg:#070b07;--panel:#0e150e;--card:#131d13;--card2:#182618;--line:#263826;--txt:#f2f7f0;--mut:#a9bda6;--green:#4ade80;--lime:#c8f169;--amber:#ffc46b;--red:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(900px 480px at 85% -10%,#1c331c 0,var(--bg) 55%);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(10,15,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
-.hbar{display:flex;justify-content:space-between;align-items:center;padding:15px 0}
-.logo{font-weight:900;font-size:22px;text-decoration:none;color:var(--txt)}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+.app{display:grid;grid-template-columns:248px 1fr;height:100dvh}
+/* sidebar */
+.side{background:linear-gradient(180deg,#0c140c,#090f09);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:8px}
+.logo{font-weight:900;font-size:24px;padding:0 8px 4px}
 .logo span{color:var(--green)}
-nav{display:flex;gap:22px;color:var(--mut);font-size:15px}
-nav a{text-decoration:none;color:inherit}nav a:hover{color:var(--green)}
-.hero{padding:62px 0 40px;text-align:center}
-.badge{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--lime);border-radius:999px;padding:6px 15px;font-size:13px;font-weight:700;margin-bottom:20px}
-h1{font-size:clamp(36px,6.2vw,64px);line-height:1.07;letter-spacing:-.02em}
+.tagline{color:var(--mut);font-size:13px;padding:0 8px 22px;line-height:1.5}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;color:var(--mut);font-family:inherit;font-size:15.5px;font-weight:600;padding:13px 14px;border-radius:14px;cursor:pointer}
+.navbtn:hover{color:var(--txt);background:var(--card)}
+.navbtn.active{background:var(--card2);color:var(--lime);border:1px solid var(--line)}
+.side .spacer{flex:1}
+.sidefoot{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:15px;font-size:13px;color:var(--mut);line-height:1.55}
+.sidefoot b{color:var(--txt)}
+/* main */
+.main{overflow-y:auto;background:radial-gradient(800px 420px at 90% -10%,#1c331c 0,var(--bg) 55%)}
+.view{display:none;max-width:980px;margin:0 auto;padding:38px 28px 60px;animation:fade .3s ease}
+.view.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--lime);border-radius:999px;padding:6px 15px;font-size:13px;font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.02em}
 h1 .g{color:var(--green)}
-.sub{color:var(--mut);font-size:18px;max-width:700px;margin:20px auto 28px}
-.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:none;cursor:pointer;font-family:inherit}
+h2{font-size:30px;margin-bottom:8px}
+.sub{color:var(--mut);font-size:17px;max-width:640px;margin:16px 0 26px;line-height:1.65}
+.lead{color:var(--mut);margin-bottom:24px;max-width:640px;line-height:1.65}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:800;font-size:15px;border:none;cursor:pointer;font-family:inherit;text-decoration:none}
 .btn.green{background:var(--green);color:#0a2412}
 .btn.ghost{border:1px solid var(--line);background:var(--card);color:var(--txt)}
-section{padding:42px 0}
-.kicker{color:var(--green);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:9px}
-h2{font-size:32px;margin-bottom:8px}
-.lead{color:var(--mut);margin-bottom:26px;max-width:680px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:26px}
-.card h3{font-size:20px;margin-bottom:8px}
-.card p{color:var(--mut);font-size:15px}
-label{font-size:13.5px;font-weight:700;color:var(--mut);display:block;margin:16px 0 6px}
-input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;color:var(--txt);padding:13px 15px;font-size:15.5px;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{font-size:19px;margin-bottom:7px}
+.card p{color:var(--mut);font-size:14.5px;line-height:1.6}
+.stat b{font-size:30px;color:var(--green);display:block}
+.stat span{color:var(--mut);font-size:13px}
+.docgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;text-align:left;color:var(--txt);font-family:inherit}
+.doc:hover,.doc.sel{border-color:var(--green)}
+.doc .ic{font-size:30px}
+.doc h4{font-size:16.5px;margin:9px 0 4px}
+.doc p{color:var(--mut);font-size:13.5px;line-height:1.55}
+label{font-size:13.5px;font-weight:700;color:var(--mut);display:block;margin:18px 0 7px}
+input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--txt);padding:13px 15px;font-size:15.5px;font-family:inherit}
 textarea:focus,input:focus{outline:2px solid var(--green);border-color:transparent}
-.drop{border:2px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--mut);cursor:pointer}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:30px;text-align:center;color:var(--mut);cursor:pointer}
 .drop:hover{border-color:var(--green);color:var(--txt)}
-.verdict{border-radius:20px;padding:24px;margin-bottom:18px;display:none}
-.verdict.show{display:block}
+.row{display:flex;gap:11px;flex-wrap:wrap;margin-top:20px}
+.verdict{border-radius:20px;padding:26px;margin-bottom:16px}
 .verdict.red{background:#2a1212;border:1.5px solid var(--red)}
 .verdict.amber{background:#2a2110;border:1.5px solid var(--amber)}
 .verdict.green{background:#10261a;border:1.5px solid var(--green)}
-.verdict h3{font-size:26px;margin-bottom:6px}
-.scorebar{height:12px;background:var(--bg);border-radius:999px;overflow:hidden;margin:14px 0 6px}
+.verdict h3{font-size:27px;margin-bottom:5px}
+.scorebar{height:12px;background:var(--bg);border-radius:999px;overflow:hidden;margin:14px 0 7px}
 .scorebar i{display:block;height:100%;border-radius:999px;transition:width .6s}
-.flag{display:flex;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:14px 16px;margin-top:10px;font-size:14.5px}
-.flag p{color:var(--mut)}
+.flag{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px 16px;margin-top:10px;font-size:14.5px}
+.flag p{color:var(--mut);line-height:1.55}
 .flag b{display:block}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-ul.tick{list-style:none;display:grid;gap:9px;color:var(--mut);font-size:15px}
-footer{padding:34px 0 46px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media(max-width:760px){nav{display:none}.two{grid-template-columns:1fr}}
+ul.tick{list-style:none;display:grid;gap:10px;color:var(--mut);font-size:15px;line-height:1.6}
+.tabs{display:none}
+/* mobile app shell */
+@media(max-width:820px){
+ .app{grid-template-columns:1fr}
+ .side{display:none}
+ .view{padding:26px 18px 110px}
+ .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(14,21,14,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:8px;z-index:20}
+ .tab{background:none;border:none;color:var(--mut);font-family:inherit;font-size:11.5px;font-weight:700;padding:8px 2px;border-radius:15px;cursor:pointer}
+ .tab .ic{display:block;font-size:20px;margin-bottom:2px}
+ .tab.active{background:var(--card2);color:var(--lime)}
+ .mtop{display:flex!important}
+}
+.mtop{display:none;justify-content:space-between;align-items:center;padding:16px 18px 0;max-width:980px;margin:0 auto}
 </style>
 </head>
 <body>
-<header><div class="wrap hbar">
-<a class="logo" href="/">Land<span>Lens</span> 🔍</a>
-<nav><a href="#check">Check a document</a><a href="#how">How it works</a><a href="#flags">Red flags</a></nav>
-</div></header>
+<div class="app">
+<aside class="side">
+<div class="logo">Land<span>Lens</span> 🔍</div>
+<p class="tagline">Understand land documents before you pay.</p>
+<button class="navbtn active" data-view="home">🏠 Home</button>
+<button class="navbtn" data-view="check">🔍 Check document</button>
+<button class="navbtn" data-view="result">🧾 Result</button>
+<button class="navbtn" data-view="learn">📚 Learn the traps</button>
+<div class="spacer"></div>
+<div class="sidefoot"><b>Built for Zura Hack</b><br>Social Impact · by <a href="https://x.com/MerginDorn" target="_blank" rel="noreferrer" style="color:var(--green)">@MerginDorn</a><br><br>Your document never leaves your phone — OCR runs in your browser.</div>
+</aside>
 
-<div class="wrap">
-<div class="hero">
-<span class="badge">● Built for Zura Hack · Social Impact</span>
+<main class="main" id="main">
+<div class="mtop"><div class="logo">Land<span>Lens</span> 🔍</div><span class="badge" style="margin:0">Zura Hack</span></div>
+
+<!-- HOME -->
+<section class="view show" id="view-home">
+<span class="badge">● Social Impact · Zura Hack Beta Edition</span>
 <h1>Before you pay for land,<br><span class="g">understand the paper.</span></h1>
-<p class="sub">Survey plans, C of O, Deeds of Assignment, Governor's Consent — written in dense legal language most buyers can't decode. LandLens explains what your document proves, what it does <b>not</b> prove, and the red flags to check before one naira leaves your hand.</p>
-<a class="btn green" href="#check">Check my document</a>
-<a class="btn ghost" href="#how">How it works</a>
+<p class="sub">Survey plans, C of O, Deeds of Assignment, Governor's Consent — dense legal language most buyers can't decode. LandLens explains what your document proves, what it does <b>not</b> prove, and the red flags to check first.</p>
+<div class="row" style="margin:0 0 34px">
+<button class="btn green" onclick="go('check')">Check my document 🔍</button>
+<button class="btn ghost" onclick="loadSample('bad')">Try the risky deed demo</button>
 </div>
-
-<section id="check">
-<p class="kicker">Document check</p>
-<h2>Upload it. We'll read the fine print.</h2>
-<p class="lead">Photo, scan or pasted text. Everything runs in your browser — your document never leaves your phone.</p>
+<div class="grid" style="margin-bottom:16px">
+<div class="card stat"><b>4</b><span>Document types decoded</span></div>
+<div class="card stat"><b>8+</b><span>Red flags scanned</span></div>
+<div class="card stat"><b>100%</b><span>Private — runs on your phone</span></div>
+</div>
 <div class="grid">
-<div class="card">
-<label>Document type</label>
-<select id="doctype">
-<option value="deed">Deed of Assignment</option>
-<option value="cofo">Certificate of Occupancy (C of O)</option>
-<option value="survey">Survey Plan</option>
-<option value="consent">Governor's Consent</option>
-<option value="unknown">I don't know</option>
-</select>
-<label>Upload photo / scan (OCR in browser)</label>
+<div class="card"><h3>✅ What it proves</h3><p>A registered survey proves boundaries. A C of O proves right of occupancy. A deed proves a transfer was signed. LandLens tells you exactly which.</p></div>
+<div class="card"><h3>❌ What it does NOT prove</h3><p>A photocopy proves nothing. A deed without Governor's Consent is incomplete. A survey alone doesn't prove ownership. This is where buyers get burnt.</p></div>
+<div class="card"><h3>🏛️ What to verify</h3><p>Land registry search, surveyor-general's office, seller identity, physical inspection — a checklist in the right order.</p></div>
+</div>
+</section>
+
+<!-- CHECK -->
+<section class="view" id="view-check">
+<h2>Check a document</h2>
+<p class="lead">Pick the document type, upload a photo or paste the text. Everything runs in your browser.</p>
+<div class="docgrid" id="docgrid">
+<button class="doc sel" data-type="deed"><span class="ic">📜</span><h4>Deed of Assignment</h4><p>Transfer from seller to buyer</p></button>
+<button class="doc" data-type="cofo"><span class="ic">🏛️</span><h4>C of O</h4><p>Certificate of Occupancy</p></button>
+<button class="doc" data-type="survey"><span class="ic">📐</span><h4>Survey Plan</h4><p>Boundaries, beacons, coordinates</p></button>
+<button class="doc" data-type="consent"><span class="ic">✍🏾</span><h4>Governor's Consent</h4><p>State approval of transfer</p></button>
+</div>
+<div class="card" style="margin-top:18px">
+<label style="margin-top:0">Upload photo / scan (OCR in browser)</label>
 <div class="drop" id="drop">📄 Tap to upload document image<br><small id="ocrStatus">JPG or PNG</small></div>
 <input type="file" id="file" accept="image/*" hidden>
 <label>…or paste the document text</label>
-<textarea id="doctext" rows="9" placeholder="Paste the text on the document here…"></textarea>
+<textarea id="doctext" rows="8" placeholder="Paste the text on the document here…"></textarea>
 <label>Who is selling to you? (name on seller's ID)</label>
 <input id="seller" placeholder="e.g. Chief Emeka Obi">
-<div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:20px">
+<div class="row">
 <button class="btn green" id="analyze">Analyze document 🔍</button>
-<button class="btn ghost" id="sampleBad">Sample: risky deed</button>
-<button class="btn ghost" id="sampleGood">Sample: clean C of O</button>
-</div>
-</div>
-<div>
-<div class="verdict" id="verdict"></div>
-<div class="card" id="explainCard" style="display:none">
-<h3>📖 Plain-language breakdown</h3>
-<div id="explain"></div>
-</div>
-<div class="card" id="flagCard" style="display:none;margin-top:18px">
-<h3>🚩 Red-flag scan</h3>
-<div id="flags"></div>
-</div>
-<div class="card" id="nextCard" style="display:none;margin-top:18px">
-<h3>✅ Before you pay — verify these</h3>
-<ul class="tick" id="nextSteps" style="margin-top:12px"></ul>
-</div>
+<button class="btn ghost" onclick="loadSample('bad')">Sample: risky deed</button>
+<button class="btn ghost" onclick="loadSample('good')">Sample: clean C of O</button>
 </div>
 </div>
 </section>
 
-<section id="how">
-<p class="kicker">How it works</p>
-<h2>Three questions, answered plainly</h2>
+<!-- RESULT -->
+<section class="view" id="view-result">
+<h2>Your result</h2>
+<p class="lead" id="resultLead">Run a check first and your verdict will appear here.</p>
+<div id="resultBody"></div>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="view-learn">
+<h2>Learn the traps</h2>
+<p class="lead">The red flags that cost buyers their life savings — know them before you negotiate.</p>
 <div class="grid">
-<div class="card"><h3>1. What does it prove? ✅</h3><p>A registered survey proves boundaries were measured. A C of O proves a right of occupancy was granted. A deed proves a transfer was signed. LandLens tells you exactly which.</p></div>
-<div class="card"><h3>2. What does it NOT prove? ❌</h3><p>A photocopy proves nothing. A deed without Governor's Consent is incomplete. A survey alone doesn't prove ownership. This is where buyers get burnt.</p></div>
-<div class="card"><h3>3. What must I verify? 🏛️</h3><p>Land registry search, surveyor-general's office, physical inspection, seller identity. A checklist you can actually follow, in order.</p></div>
+<div class="card"><h3>🚩 Document traps</h3><ul class="tick" style="margin-top:10px">
+<li>Photocopy only — “original is with my lawyer”</li>
+<li>No Governor's Consent on a deed of assignment</li>
+<li>Survey not registered / no surveyor's seal</li>
+<li>No stamp, seal or registration number</li></ul></div>
+<div class="card"><h3>🚩 Seller traps</h3><ul class="tick" style="margin-top:10px">
+<li>Seller's name ≠ name on the document</li>
+<li>Coordinates don't match the physical land</li>
+<li>Pressure: “pay today, another buyer is coming”</li>
+<li>Price far below market for the area</li></ul></div>
+<div class="card"><h3>✅ Safe buying order</h3><ul class="tick" style="margin-top:10px">
+<li>1. Land registry search on the title number</li>
+<li>2. Confirm survey at Surveyor-General's office</li>
+<li>3. Verify seller ID + chain of ownership</li>
+<li>4. Visit land, ask neighbours about disputes</li>
+<li>5. Lawyer review, then pay by transfer</li></ul></div>
 </div>
+<p style="color:var(--mut);font-size:13.5px;margin-top:22px">LandLens explains documents. It is not a lawyer — always confirm at the land registry.</p>
 </section>
-
-<section id="flags">
-<p class="kicker">Know the traps</p>
-<h2>Common red flags</h2>
-<div class="two">
-<div class="card"><ul class="tick">
-<li>🚩 Photocopy only — “original is with my lawyer”</li>
-<li>🚩 No Governor's Consent on a deed of assignment</li>
-<li>🚩 Survey not registered / no surveyor's seal</li>
-<li>🚩 Seller's name ≠ name on the document</li>
-</ul></div>
-<div class="card"><ul class="tick">
-<li>🚩 Coordinates that don't match the physical land</li>
-<li>🚩 No stamp, seal or registration number</li>
-<li>🚩 Pressure: “pay today, another buyer is coming”</li>
-<li>🚩 Price far below market for the area</li>
-</ul></div>
+</main>
 </div>
-</section>
 
-<footer>
-<span>© 2026 LandLens · Built by <a href="https://x.com/MerginDorn" target="_blank" rel="noreferrer" style="color:var(--green)">@MerginDorn</a> for #zurahack</span>
-<span>LandLens explains documents. It is not a lawyer — always confirm at the land registry.</span>
-</footer>
-</div>
+<nav class="tabs">
+<button class="tab active" data-view="home"><span class="ic">🏠</span>Home</button>
+<button class="tab" data-view="check"><span class="ic">🔍</span>Check</button>
+<button class="tab" data-view="result"><span class="ic">🧾</span>Result</button>
+<button class="tab" data-view="learn"><span class="ic">📚</span>Learn</button>
+</nav>
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+let docType='deed';
+function go(view){
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='view-'+view));
+ document.querySelectorAll('.navbtn,.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ $('main').scrollTop=0;
+}
+document.querySelectorAll('.navbtn,.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+document.querySelectorAll('.doc').forEach(d=>d.addEventListener('click',()=>{
+ document.querySelectorAll('.doc').forEach(x=>x.classList.remove('sel'));
+ d.classList.add('sel');docType=d.dataset.type;
+}));
 $('drop').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
@@ -164,7 +210,6 @@ $('file').addEventListener('change',async e=>{
   $('ocrStatus').textContent='Done — text extracted below. Tap Analyze.';
  }catch(err){$('ocrStatus').textContent='Could not read that image — paste the text instead.';}
 });
-
 const samples={
 bad:{type:'deed',seller:'Chief Emeka Obi',text:`DEED OF ASSIGNMENT
 This Deed is made this 3rd day of March 2026 BETWEEN Mr. Tunde Bakare (Assignor) AND the Buyer (Assignee).
@@ -180,9 +225,11 @@ Survey Plan No: LS/D/LA/2841, registered at the Office of the Surveyor-General, 
 Registered at the Lagos State Land Registry, Alausa. Registration No: 84/84/2024.
 Signed and sealed by the Governor of Lagos State. Official stamp and seal affixed.`}
 };
-$('sampleBad').addEventListener('click',()=>{const s=samples.bad;$('doctype').value=s.type;$('seller').value=s.seller;$('doctext').value=s.text;analyze();});
-$('sampleGood').addEventListener('click',()=>{const s=samples.good;$('doctype').value=s.type;$('seller').value=s.seller;$('doctext').value=s.text;analyze();});
-
+function loadSample(k){
+ const s=samples[k];docType=s.type;
+ document.querySelectorAll('.doc').forEach(x=>x.classList.toggle('sel',x.dataset.type===s.type));
+ $('seller').value=s.seller;$('doctext').value=s.text;analyze();
+}
 const explainMap={
 deed:{proves:'A transfer was signed between the assignor (seller) and assignee (buyer) for the described land.',
 not:'It does not by itself prove the seller owned the land, and without Governor\'s Consent + registration at the land registry, the transfer is legally incomplete.'},
@@ -191,13 +238,9 @@ not:'It does not prove the holder is the person selling to you, that the land is
 survey:{proves:'A surveyor measured the boundaries, size and coordinates (beacons) of the parcel.',
 not:'A survey plan alone does not prove ownership. Anyone can survey land they do not own. It must be registered and matched to a title document.'},
 consent:{proves:'The Governor approved a transfer of a right of occupancy from one holder to another — a key legal step for valid assignment.',
-not:'Consent alone is not the full title. You still need the underlying C of O / deed chain and registration.'},
-unknown:{proves:'Unclear — the document type could not be identified, which is itself a warning sign.',
-not:'An unidentified document proves nothing until a lawyer or registry confirms what it is.'}
+not:'Consent alone is not the full title. You still need the underlying C of O / deed chain and registration.'}
 };
-
 function analyze(){
- const type=$('doctype').value;
  const text=$('doctext').value.trim();
  const seller=$('seller').value.trim().toLowerCase();
  if(!text){alert('Upload a document, paste its text, or load a sample.');return;}
@@ -206,13 +249,13 @@ function analyze(){
  const add=(sev,title,why,pts)=>{flags.push({sev,title,why});score-=pts;};
  if(/photocopy|copy only|original.*(lawyer|later|after payment)/.test(t))
   add('red','Photocopy only','You are being shown a copy, not the original. Photocopies can be altered and prove nothing on their own. Never pay against a photocopy.',25);
- if(type==='deed'&&!/governor/.test(t))
+ if(docType==='deed'&&!/governor/.test(t))
   add('red','No Governor\'s Consent mentioned','A deed of assignment over land with a C of O needs Governor\'s Consent to be legally complete. Its absence is a major gap.',20);
  if(/consent to be obtained|consent.*buyer/.test(t))
   add('red','Governor\'s Consent pushed to you','“Consent to be obtained by the buyer” often means it was never obtained — you inherit the problem and the cost.',15);
  if(/survey.*(later|to be provided|pending)/.test(t))
   add('red','Survey plan not provided','Without a registered survey you cannot confirm the land\'s size, boundaries or exact location.',15);
- if(type==='survey'&&!/registered|surveyor-general|beacon/.test(t))
+ if(docType==='survey'&&!/registered|surveyor-general|beacon/.test(t))
   add('amber','Survey may be unregistered','No registration/beacon details found. An unregistered survey may not be accepted at the registry.',12);
  if(!/seal|stamp|registered|registration no|certificate no/.test(t))
   add('amber','No seal, stamp or registration number found','Official documents carry seals/stamps and registration numbers. Their absence suggests the document may not be registered.',12);
@@ -220,8 +263,8 @@ function analyze(){
   add('amber','Pressure to pay fast','“Pay today, another buyer is coming” is a classic pressure tactic to stop you verifying.',10);
  if(seller){
   const parts=seller.replace(/^(chief|mr|mrs|miss|dr)\.?\s+/,'').split(/\s+/).filter(w=>w.length>2);
-  const found=parts.some(p=>t.includes(p));
-  if(!found)add('red','Seller name not on the document','The person selling to you does not appear in this document. They may not be the owner — demand the chain of title linking them to it.',20);
+  if(!parts.some(p=>t.includes(p)))
+   add('red','Seller name not on the document','The person selling to you does not appear in this document. They may not be the owner — demand the chain of title linking them to it.',20);
   else flags.push({sev:'green',title:'Seller appears in the document',why:'The seller\'s name matches a name in the document. Still verify ID and the full chain of title.'});
  }
  if(/certificate of occupancy|right of occupancy/.test(t)&&/99 years/.test(t))
@@ -231,27 +274,28 @@ function analyze(){
  score=Math.max(5,score);
  const level=score>=75?'green':score>=45?'amber':'red';
  const verdict={green:'🟢 Looks consistent — still verify',amber:'🟡 Proceed with caution',red:'🔴 DO NOT PAY YET'}[level];
- const v=$('verdict');
- v.className='verdict show '+level;
- v.innerHTML=`<h3>${verdict}</h3><p style="color:var(--mut)">Document confidence score</p>
+ const ex=explainMap[docType];
+ $('resultLead').textContent='Here is what LandLens found in your document.';
+ $('resultBody').innerHTML=`
+ <div class="verdict ${level}"><h3>${verdict}</h3><p style="color:var(--mut)">Document confidence score</p>
  <div class="scorebar"><i style="width:${score}%;background:${level==='green'?'var(--green)':level==='amber'?'var(--amber)':'var(--red)'}"></i></div>
- <b>${score}/100</b> <span style="color:var(--mut)">· based on ${flags.length} checks</span>`;
- const ex=explainMap[type];
- $('explainCard').style.display='block';
- $('explain').innerHTML=`<div class="flag"><span>✅</span><div><b>What it proves</b><p>${ex.proves}</p></div></div>
- <div class="flag"><span>❌</span><div><b>What it does NOT prove</b><p>${ex.not}</p></div></div>`;
- $('flagCard').style.display='block';
- $('flags').innerHTML=flags.length?flags.map(f=>`<div class="flag"><span>${f.sev==='red'?'🚩':f.sev==='amber'?'⚠️':'✅'}</span><div><b>${f.title}</b><p>${f.why}</p></div></div>`).join(''):'<p style="color:var(--mut)">No red flags detected in the text.</p>';
- $('nextCard').style.display='block';
- $('nextSteps').innerHTML=[
-  '🏛️ Do a search at the State Land Registry with the document/registration number',
-  '📐 Confirm the survey at the Surveyor-General\'s office and match beacons on the physical land',
-  '🧑🏾 Verify the seller\'s ID matches the name on the title — and the full chain of ownership',
-  '👀 Visit the land physically; ask neighbours who owns it and if there are disputes',
-  '⚖️ Have a property lawyer review before paying — LandLens explains, a lawyer protects',
-  '🧾 Pay by bank transfer to the title holder\'s account, never cash to a middleman'
- ].map(s=>`<li>${s}</li>`).join('');
- v.scrollIntoView({behavior:'smooth',block:'center'});
+ <b>${score}/100</b> <span style="color:var(--mut)">· based on ${flags.length} checks</span></div>
+ <div class="card"><h3>📖 Plain-language breakdown</h3>
+ <div class="flag"><span>✅</span><div><b>What it proves</b><p>${ex.proves}</p></div></div>
+ <div class="flag"><span>❌</span><div><b>What it does NOT prove</b><p>${ex.not}</p></div></div></div>
+ <div class="card" style="margin-top:16px"><h3>🚩 Red-flag scan</h3>
+ ${flags.length?flags.map(f=>`<div class="flag"><span>${f.sev==='red'?'🚩':f.sev==='amber'?'⚠️':'✅'}</span><div><b>${f.title}</b><p>${f.why}</p></div></div>`).join(''):'<p>No red flags detected in the text.</p>'}</div>
+ <div class="card" style="margin-top:16px"><h3>✅ Before you pay — verify these</h3>
+ <ul class="tick" style="margin-top:12px">
+ <li>🏛️ Do a search at the State Land Registry with the document/registration number</li>
+ <li>📐 Confirm the survey at the Surveyor-General's office and match beacons on the physical land</li>
+ <li>🧑🏾 Verify the seller's ID matches the name on the title — and the full chain of ownership</li>
+ <li>👀 Visit the land physically; ask neighbours who owns it and if there are disputes</li>
+ <li>⚖️ Have a property lawyer review before paying — LandLens explains, a lawyer protects</li>
+ <li>🧾 Pay by bank transfer to the title holder's account, never cash to a middleman</li></ul>
+ <div class="row"><button class="btn green" onclick="go('check')">Check another document</button>
+ <button class="btn ghost" onclick="go('learn')">Learn the traps</button></div></div>`;
+ go('result');
 }
 $('analyze').addEventListener('click',analyze);
 </script>
