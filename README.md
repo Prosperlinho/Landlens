@@ -22,6 +22,9 @@ Upload a photo/scan (OCR runs in the browser — the document never leaves your 
 
 Try the two samples: a risky deed (photocopy, consent pushed to buyer, seller not on document) vs a clean registered C of O.
 
+## Live demo
+https://landlens-digitaldealer.vercel.app
+
 ## Tech
 - Vanilla HTML/CSS/JS, zero build, instant load
 - Tesseract.js OCR in-browser (privacy: documents never uploaded)
