@@ -94,7 +94,7 @@ ul.tick{list-style:none;display:grid;gap:10px;color:var(--mut);font-size:15px;li
 <button class="navbtn" data-view="result">🧾 Result</button>
 <button class="navbtn" data-view="learn">📚 Learn the traps</button>
 <div class="spacer"></div>
-<div class="sidefoot"><b>Built for Zura Hack</b><br>Social Impact · by <a href="https://x.com/MerginDorn" target="_blank" rel="noreferrer" style="color:var(--green)">@MerginDorn</a><br><br>Your document never leaves your phone — OCR runs in your browser.</div>
+<div class="sidefoot"><b>Built for Zura Hack</b><br>Social Impact · by <a href="https://x.com/MerginDorn" target="_blank" rel="noreferrer" style="color:var(--green)">@MerginDorn</a><br><br>OCR runs in your browser. Only the extracted text is sent for the AI deep-check — LandLens does not store your document.</div>
 </aside>
 
 <main class="main" id="main">
@@ -112,7 +112,7 @@ ul.tick{list-style:none;display:grid;gap:10px;color:var(--mut);font-size:15px;li
 <div class="grid" style="margin-bottom:16px">
 <div class="card stat"><b>4</b><span>Document types decoded</span></div>
 <div class="card stat"><b>8+</b><span>Red flags scanned</span></div>
-<div class="card stat"><b>100%</b><span>Private — runs on your phone</span></div>
+<div class="card stat"><b>AI</b><span>AI check on your document</span></div>
 </div>
 <div class="grid">
 <div class="card"><h3>✅ What it proves</h3><p>A registered survey proves boundaries. A C of O proves right of occupancy. A deed proves a transfer was signed. LandLens tells you exactly which.</p></div>
@@ -124,7 +124,7 @@ ul.tick{list-style:none;display:grid;gap:10px;color:var(--mut);font-size:15px;li
 <!-- CHECK -->
 <section class="view" id="view-check">
 <h2>Check a document</h2>
-<p class="lead" style="margin-bottom:16px">Pick the type, add the document, get your verdict. Private — runs on your phone.</p>
+<p class="lead" style="margin-bottom:16px">Pick the type, add the document, get your verdict in plain language.</p>
 <div class="docgrid" id="docgrid">
 <button class="doc sel" data-type="deed"><span class="ic">📜</span><h4>Deed of Assignment</h4><p>Transfer from seller to buyer</p></button>
 <button class="doc" data-type="cofo"><span class="ic">🏛️</span><h4>C of O</h4><p>Certificate of Occupancy</p></button>
@@ -132,7 +132,7 @@ ul.tick{list-style:none;display:grid;gap:10px;color:var(--mut);font-size:15px;li
 <button class="doc" data-type="consent"><span class="ic">✍🏾</span><h4>Governor's Consent</h4><p>State approval of transfer</p></button>
 </div>
 <div class="card" style="margin-top:14px;padding:20px">
-<label style="margin-top:0">Upload photo / scan (OCR in browser)</label>
+<label style="margin-top:0">Upload photo / scan of the document</label>
 <div class="drop" id="drop">📄 Tap to upload document image<br><small id="ocrStatus">JPG or PNG</small></div>
 <input type="file" id="file" accept="image/*" hidden>
 <label>…or paste the document text</label>
@@ -205,11 +205,11 @@ document.querySelectorAll('.doc').forEach(d=>d.addEventListener('click',()=>{
 $('drop').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
- $('ocrStatus').textContent='Reading document… (OCR)';
+ $('ocrStatus').textContent='Reading your document…';
  try{
   const {data}=await Tesseract.recognize(f,'eng');
   $('doctext').value=data.text.trim();
-  $('ocrStatus').textContent='Done — text extracted below. Tap Analyze.';
+  $('ocrStatus').textContent='Done — tap Analyze.';
  }catch(err){$('ocrStatus').textContent='Could not read that image — paste the text instead.';}
 });
 const samples={
@@ -342,7 +342,7 @@ analyze=async function(){_analyze(); if(!$('doctext').value.trim())return;
   body:JSON.stringify({text:$('doctext').value,docType,seller:$('seller').value})});
   if(!r.ok)return;const j=await r.json();if(!j.analysis)return;
   const box=document.createElement('div');box.className='card';box.style.marginTop='16px';
-  box.innerHTML='<h3>🤖 AI deep-check (Gemini)</h3><p style="margin-top:8px;line-height:1.65;white-space:pre-wrap"></p>';
+  box.innerHTML='<h3>🤖 AI check</h3><p style="margin-top:8px;line-height:1.65;white-space:pre-wrap"></p>';
   box.querySelector('p').textContent=j.analysis;
   document.querySelector('.verdict').after(box);}catch(e){}};
 </script>
