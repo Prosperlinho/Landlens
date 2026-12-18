@@ -11,11 +11,15 @@ NEXT STEP: one sentence, the single most important verification.
 Document text:
 """${String(text).slice(0, 6000)}"""`;
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-    });
-    const j = await r.json();
+    let j = null;
+    for (const model of ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest"]) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+      });
+      j = await r.json();
+      if (j?.candidates?.[0]?.content?.parts?.length) break;
+    }
     const out = j?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") || "";
     if (!out) return res.status(502).json({ error: "AI returned nothing" });
     return res.status(200).json({ analysis: out });
