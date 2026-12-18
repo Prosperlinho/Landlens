@@ -7,6 +7,8 @@
 <meta name="description" content="Upload a survey plan, C of O, Deed of Assignment or Governor's Consent. LandLens explains it in plain language, flags red flags, and tells you what to verify before paying.">
 <meta property="og:title" content="LandLens — Before you pay for land, check the paper.">
 <meta property="og:description" content="Plain-language land document checks: what it proves, what it doesn't, and the red flags.">
+<link rel="icon" type="image/png" href="/icon.png">
+<meta property="og:image" content="https://landlens-digitaldealer.vercel.app/icon.png">
 <style>
 :root{--bg:#f6f1e7;--panel:#fffdf7;--card:#fffdf7;--card2:#fdf8ec;--line:#e3d9c3;--txt:#1c2a1c;--mut:#6b7563;--green:#1e7a46;--lime:#1e7a46;--amber:#b97d10;--red:#c0392b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -85,7 +87,7 @@ ul.tick{list-style:none;display:grid;gap:10px;color:var(--mut);font-size:15px;li
 <body>
 <div class="app">
 <aside class="side">
-<div class="logo">Land<span>Lens</span> 🔍</div>
+<div class="logo" style="display:flex;align-items:center;gap:10px"><img src="/logo.png" alt="LandLens" style="width:42px;height:42px;border-radius:10px">Land<span>Lens</span></div>
 <p class="tagline">Understand land documents before you pay.</p>
 <button class="navbtn active" data-view="home">🏠 Home</button>
 <button class="navbtn" data-view="check">🔍 Check document</button>
@@ -96,7 +98,7 @@ ul.tick{list-style:none;display:grid;gap:10px;color:var(--mut);font-size:15px;li
 </aside>
 
 <main class="main" id="main">
-<div class="mtop"><div class="logo" style="color:#14301f">Land<span>Lens</span> 🔍</div><span class="badge" style="margin:0">Zura Hack</span></div>
+<div class="mtop"><div class="logo" style="color:#14301f;display:flex;align-items:center;gap:8px"><img src="/logo.png" alt="LandLens" style="width:34px;height:34px;border-radius:8px">Land<span>Lens</span></div><span class="badge" style="margin:0">Zura Hack</span></div>
 
 <!-- HOME -->
 <section class="view show" id="view-home">
@@ -275,6 +277,7 @@ function analyze(){
  const level=score>=75?'green':score>=45?'amber':'red';
  const verdict={green:'🟢 Looks consistent — still verify',amber:'🟡 Proceed with caution',red:'🔴 DO NOT PAY YET'}[level];
  const ex=explainMap[docType];
+ window._last={level,score,verdict,flags,ex,docType};
  $('resultLead').textContent='Here is what LandLens found in your document.';
  $('resultBody').innerHTML=`
  <div class="verdict ${level}"><h3>${verdict}</h3><p style="color:var(--mut)">Document confidence score</p>
@@ -293,11 +296,54 @@ function analyze(){
  <li>👀 Visit the land physically; ask neighbours who owns it and if there are disputes</li>
  <li>⚖️ Have a property lawyer review before paying — LandLens explains, a lawyer protects</li>
  <li>🧾 Pay by bank transfer to the title holder's account, never cash to a middleman</li></ul>
- <div class="row"><button class="btn green" onclick="go('check')">Check another document</button>
+ <div class="row"><button class="btn" onclick="togglePidgin()">🇳🇬 Explain am for Pidgin</button>
+ <button class="btn" onclick="shareCard()">📤 Share verdict card</button>
+ <button class="btn green" onclick="go('check')">Check another document</button>
  <button class="btn ghost" onclick="go('learn')">Learn the traps</button></div></div>`;
  go('result');
 }
 $('analyze').addEventListener('click',analyze);
+const PIDGIN={red:'🔴 NO PAY YET O!',amber:'🟡 SHINE YOUR EYE — NO RUSH',green:'🟢 E LOOK OKAY — BUT STILL VERIFY'};
+let pidginOn=false;
+function togglePidgin(){const L=window._last;if(!L)return;pidginOn=!pidginOn;
+ const v=document.querySelector('.verdict h3'); if(v)v.textContent=pidginOn?PIDGIN[L.level]:L.verdict;
+ let box=document.getElementById('pidginBox');
+ if(pidginOn){ if(!box){box=document.createElement('div');box.id='pidginBox';box.className='card';box.style.marginTop='16px';
+  document.querySelector('.verdict').after(box);}
+  const reds=L.flags.filter(f=>f.sev==='red').length;
+  box.innerHTML='<h3>🇳🇬 Na wetin e mean be this</h3><p style="margin-top:8px;line-height:1.6">'+
+   (L.level==='red'?'My guy, this paper get <b>'+reds+' serious wahala</b>. No send money yet — if you pay now, na story you go dey tell. First go land registry check whether the paper even real, confirm say na the seller get the land true-true, and make lawyer look am. Land no dey run; anybody wey dey rush you wan chop your money.':
+    L.level==='amber'?'The paper no too bad, but e get some things wey no clear. No rush pay — verify for registry, check the survey, confirm the seller na the real owner. Small money for lawyer now better pass big wahala later.':
+    'The paper look correct for surface — name, registration, everything dey. But still shine your eye: confirm for land registry, visit the land, ask neighbours. Na verification dey save people, no be trust.')+'</p>';}
+ else if(box)box.remove();}
+function shareCard(){const L=window._last;if(!L)return;
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+ x.fillStyle='#0B3D2E';x.fillRect(0,0,1080,1350);
+ x.fillStyle='#f6f1e7';x.font='900 92px Georgia';x.fillText('LandLens',70,150);
+ x.font='600 40px Arial';x.fillStyle='#c4d6bf';x.fillText('Understand before you pay',72,215);
+ const col=L.level==='red'?'#c0392b':L.level==='amber'?'#b97d10':'#1e7a46';
+ x.fillStyle=col;x.beginPath();x.roundRect(70,300,940,300,36);x.fill();
+ x.fillStyle='#fff';x.font='900 84px Arial';
+ const words=L.verdict.replace(/^[\u{1F7E2}\u{1F7E1}\u{1F534}]\s*/u,'').split(' ');let line='',yy=430;
+ for(const w of words){if(x.measureText(line+w).width>840){x.fillText(line,110,yy);yy+=100;line='';}line+=w+' ';}
+ x.fillText(line,110,yy);
+ x.fillStyle='#f6f1e7';x.font='700 54px Arial';x.fillText('Confidence score: '+L.score+'/100',70,720);
+ x.font='500 44px Arial';let fy=810;
+ for(const f of L.flags.slice(0,5)){x.fillText((f.sev==='red'?'🚩 ':f.sev==='amber'?'⚠️ ':'✅ ')+f.title.slice(0,38),70,fy);fy+=72;}
+ x.fillStyle='#7be8a8';x.font='700 46px Arial';x.fillText('landlens-digitaldealer.vercel.app',70,1270);
+ c.toBlob(async b=>{const file=new File([b],'landlens-verdict.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'LandLens verdict'});return;}catch(e){}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='landlens-verdict.png';a.click();});}
+// AI summary (Gemini) — appears when configured, silent otherwise
+const _analyze=analyze;
+analyze=async function(){_analyze();
+ try{const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({text:$('doctext').value,docType,seller:$('seller').value})});
+  if(!r.ok)return;const j=await r.json();if(!j.analysis)return;
+  const box=document.createElement('div');box.className='card';box.style.marginTop='16px';
+  box.innerHTML='<h3>🤖 AI deep-check (Gemini)</h3><p style="margin-top:8px;line-height:1.65;white-space:pre-wrap"></p>';
+  box.querySelector('p').textContent=j.analysis;
+  document.querySelector('.verdict').after(box);}catch(e){}};
 </script>
 </body>
 </html>
