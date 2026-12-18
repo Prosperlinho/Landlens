@@ -21,7 +21,7 @@ Document text:
       if (j?.candidates?.[0]?.content?.parts?.length) break;
     }
     const out = j?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") || "";
-    if (!out) return res.status(502).json({ error: "AI returned nothing" });
+    if (!out) return res.status(502).json({ error: "AI returned nothing", detail: j?.error?.message || j?.promptFeedback?.blockReason || "unknown" });
     return res.status(200).json({ analysis: out });
   } catch (e) { return res.status(502).json({ error: "AI request failed" }); }
 }
