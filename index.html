@@ -116,6 +116,25 @@ input:focus,textarea:focus{outline:2px solid #14532D33;border-color:#14532D!impo
 .mtop{background:#fff;border-bottom:1px solid #E2E8F0}
 code,.mono{font-family:'JetBrains Mono',monospace}
 </style>
+<style>
+.hero{position:relative;overflow:hidden;border:1px solid #E2E8F0;border-radius:16px;background:linear-gradient(90deg,#fff 55%,#0F172A 55%);padding:44px 28px 36px;margin-bottom:28px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;color:#0F172A;max-width:620px;position:relative;z-index:2}
+.hero h1 .g{color:#14532D}
+.hero .sub{max-width:520px;color:#475569;position:relative;z-index:2}
+.doc-card{position:absolute;width:150px;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;font-size:12px;color:#0F172A;box-shadow:0 8px 24px rgba(15,23,42,.12);animation:drift 14s linear infinite;z-index:1}
+.doc-card b{display:block;font-size:13px}
+.doc-card .stamp{margin-top:6px;font-weight:800;font-size:11px;letter-spacing:.04em}
+.stamp.red{color:#B91C1C}.stamp.green{color:#15803D}.stamp.amber{color:#B45309}
+@keyframes drift{0%{transform:translateX(-40px) translateY(0) rotate(-2deg);opacity:0}12%{opacity:1}55%{transform:translateX(46vw) translateY(-14px) rotate(1deg)}88%{opacity:1}100%{transform:translateX(78vw) translateY(6px) rotate(2deg);opacity:0}}
+.step{border-top:1px solid #E2E8F0;padding:22px 0;display:grid;grid-template-columns:44px 1fr;gap:16px}
+.step .n{font-family:'JetBrains Mono',monospace;color:#14532D;font-weight:700}
+.step h3{margin:0 0 6px;color:#0F172A}
+.step p{margin:4px 0;color:#475569}
+.step .shows{color:#0F172A}.step .not{color:#64748B}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){.hero{background:linear-gradient(180deg,#fff 62%,#0F172A 62%);padding:32px 20px 90px}.doc-card{width:124px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -135,22 +154,24 @@ code,.mono{font-family:'JetBrains Mono',monospace}
 
 <!-- HOME -->
 <section class="view show" id="view-home">
+<div class="hero">
+<div class="doc-card" style="top:18px;left:0;animation-delay:0s"><b>Deed of Assignment</b>Photocopy only<div class="stamp red">🔴 DO NOT PAY YET</div></div>
+<div class="doc-card" style="top:96px;left:0;animation-delay:4.5s"><b>Certificate of Occupancy</b>99 years · registered<div class="stamp green">🟢 LOOKS CONSISTENT</div></div>
+<div class="doc-card" style="top:170px;left:0;animation-delay:9s"><b>Survey Plan</b>Beacons not stated<div class="stamp amber">🟡 SHINE YOUR EYE</div></div>
 <h1>Before you pay for land,<br><span class="g">understand the paper.</span></h1>
-<p class="sub">Survey plans, C of O, Deeds of Assignment, Governor's Consent — dense legal language most buyers can't decode. LandLens explains what your document proves, what it does <b>not</b> prove, and the red flags to check first.</p>
-<div class="row" style="margin:0 0 34px">
-<button class="btn green" onclick="go('check')">Check my document 🔍</button>
+<p class="sub">Seller gives you photocopies. LandLens reads them and tells you plainly what they prove, what they do <b>not</b> prove, and the red flags — before your money moves.</p>
+<div class="row" style="margin:22px 0 0;position:relative;z-index:2">
+<button class="btn green" onclick="go('check')">Check a document</button>
 <button class="btn ghost" onclick="loadSample('bad')">Try the risky deed demo</button>
 </div>
-<div class="grid" style="margin-bottom:16px">
-<div class="card stat"><b>4</b><span>Document types decoded</span></div>
-<div class="card stat"><b>8+</b><span>Red flags scanned</span></div>
-<div class="card stat"><b>AI</b><span>AI check on your document</span></div>
 </div>
-<div class="grid">
-<div class="card"><h3>✅ What it proves</h3><p>A registered survey proves boundaries. A C of O proves right of occupancy. A deed proves a transfer was signed. LandLens tells you exactly which.</p></div>
-<div class="card"><h3>❌ What it does NOT prove</h3><p>A photocopy proves nothing. A deed without Governor's Consent is incomplete. A survey alone doesn't prove ownership. This is where buyers get burnt.</p></div>
-<div class="card"><h3>🏛️ What to verify</h3><p>Land registry search, surveyor-general's office, seller identity, physical inspection — a checklist in the right order.</p></div>
-</div>
+<p class="mut" style="letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:700">How it works</p>
+<h2 style="margin:4px 0 10px">Follow one document.</h2>
+<div class="step reveal"><div class="n">1</div><div><h3>Add the paper</h3><p>Upload a photo or paste the text — survey plan, C of O, Deed, Governor's Consent.</p><p class="shows">It shows the names, numbers and seals on the page.</p><p class="not">It doesn't show whether the original exists.</p></div></div>
+<div class="step reveal"><div class="n">2</div><div><h3>LandLens reads it</h3><p>Plain-language breakdown plus an AI check on the exact wording.</p><p class="shows">It shows what this document proves.</p><p class="not">It doesn't prove the seller owns the land.</p></div></div>
+<div class="step reveal"><div class="n">3</div><div><h3>Get the verdict</h3><p>Red, amber or green — with every red flag named: photocopy only, missing consent, name mismatch, pressure to pay.</p><p class="shows">It shows why you should pause or proceed.</p><p class="not">It is not a lawyer and not a registry search.</p></div></div>
+<div class="step reveal"><div class="n">4</div><div><h3>Verify before you pay</h3><p>A checklist in the right order: land registry, surveyor-general, seller ID, physical visit, lawyer.</p><p class="shows">It shows the exact next steps.</p><p class="not">Never pay because a document looked fine here.</p></div></div>
+<div class="card reveal" style="margin-top:24px"><h3>Honest limits</h3><p>OCR runs on your phone, and LandLens does not store your document. Extracted text is sent for the AI check. A green verdict means the paper looks consistent — only a registry search and a lawyer confirm ownership.</p><div class="row"><button class="btn green" onclick="go('check')">Check a document</button></div></div>
 </section>
 
 <!-- CHECK -->
@@ -378,5 +399,6 @@ analyze=async function(){_analyze(); if(!$('doctext').value.trim())return;
   box.querySelector('p').textContent=j.analysis;
   document.querySelector('.verdict').after(box);}catch(e){}};
 </script>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
 </body>
 </html>
