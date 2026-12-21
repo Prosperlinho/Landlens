@@ -117,11 +117,11 @@ input:focus,textarea:focus{outline:2px solid #14532D33;border-color:#14532D!impo
 code,.mono{font-family:'JetBrains Mono',monospace}
 </style>
 <style>
-.hero{position:relative;overflow:hidden;border:1px solid #E2E8F0;border-radius:16px;background:linear-gradient(90deg,#fff 55%,#0F172A 55%);padding:44px 28px 36px;margin-bottom:28px}
+.hero{position:relative;overflow:hidden;border:1px solid #E2E8F0;border-radius:16px;background:linear-gradient(180deg,#fff 72%,#0F172A 72%);padding:118px 28px 36px;margin-bottom:28px}
 .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;color:#0F172A;max-width:620px;position:relative;z-index:2}
 .hero h1 .g{color:#14532D}
 .hero .sub{max-width:520px;color:#475569;position:relative;z-index:2}
-.doc-card{position:absolute;width:150px;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;font-size:12px;color:#0F172A;box-shadow:0 8px 24px rgba(15,23,42,.12);animation:drift 14s linear infinite;z-index:1}
+.doc-card{position:absolute;width:150px;pointer-events:none;opacity:.92;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;font-size:12px;color:#0F172A;box-shadow:0 8px 24px rgba(15,23,42,.12);animation:drift 14s linear infinite;z-index:1}
 .doc-card b{display:block;font-size:13px}
 .doc-card .stamp{margin-top:6px;font-weight:800;font-size:11px;letter-spacing:.04em}
 .stamp.red{color:#B91C1C}.stamp.green{color:#15803D}.stamp.amber{color:#B45309}
@@ -131,9 +131,9 @@ code,.mono{font-family:'JetBrains Mono',monospace}
 .step h3{margin:0 0 6px;color:#0F172A}
 .step p{margin:4px 0;color:#475569}
 .step .shows{color:#0F172A}.step .not{color:#64748B}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:640px){.hero{background:linear-gradient(180deg,#fff 62%,#0F172A 62%);padding:32px 20px 90px}.doc-card{width:124px}}
+@media(max-width:640px){.hero{padding:112px 20px 34px}.doc-card{width:118px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -155,9 +155,9 @@ code,.mono{font-family:'JetBrains Mono',monospace}
 <!-- HOME -->
 <section class="view show" id="view-home">
 <div class="hero">
-<div class="doc-card" style="top:18px;left:0;animation-delay:0s"><b>Deed of Assignment</b>Photocopy only<div class="stamp red">🔴 DO NOT PAY YET</div></div>
-<div class="doc-card" style="top:96px;left:0;animation-delay:4.5s"><b>Certificate of Occupancy</b>99 years · registered<div class="stamp green">🟢 LOOKS CONSISTENT</div></div>
-<div class="doc-card" style="top:170px;left:0;animation-delay:9s"><b>Survey Plan</b>Beacons not stated<div class="stamp amber">🟡 SHINE YOUR EYE</div></div>
+<div class="doc-card" style="top:14px;left:0;animation-delay:0s"><b>Deed of Assignment</b>Photocopy only<div class="stamp red">🔴 DO NOT PAY YET</div></div>
+<div class="doc-card" style="top:14px;left:0;animation-delay:4.5s"><b>Certificate of Occupancy</b>99 years · registered<div class="stamp green">🟢 LOOKS CONSISTENT</div></div>
+<div class="doc-card" style="top:14px;left:0;animation-delay:9s"><b>Survey Plan</b>Beacons not stated<div class="stamp amber">🟡 SHINE YOUR EYE</div></div>
 <h1>Before you pay for land,<br><span class="g">understand the paper.</span></h1>
 <p class="sub">Seller gives you photocopies. LandLens reads them and tells you plainly what they prove, what they do <b>not</b> prove, and the red flags — before your money moves.</p>
 <div class="row" style="margin:22px 0 0;position:relative;z-index:2">
